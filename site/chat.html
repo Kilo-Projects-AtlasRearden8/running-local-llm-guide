@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3. Chat Privately — Running Local LLMs on Older Hardware</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrapper">
+<p class="site-title"><a href="index.html">Running Local LLMs on Older Hardware</a></p>
+<p class="site-credit">A beginner guide from <strong>Asdale Dynamics, LLC</strong></p>
+<nav>
+<a href="index.html">Home</a>
+<a href="install.html">1. Install Ollama</a>
+<a href="models.html">2. Choose Models</a>
+<a href="chat.html">3. Chat Privately</a>
+<a href="checklist.html">4. Setup Checklist</a>
+</nav>
+</div>
+</header>
+
+<main class="wrapper">
+<h1>Step 3: Chat Privately</h1>
+<p>When you use Ollama, your messages never leave your computer. No account, no monthly fee, and it works offline after you download a model once.</p>
+
+<h2>Start a chat in the terminal</h2>
+<pre><code>ollama run llama3.2:1b
+</code></pre>
+<p>Type your message and press Enter. When you are done, type <code>/bye</code> and press Enter.</p>
+
+<h2>Try the local browser chat</h2>
+<p>This page can send messages to Ollama running on your own computer. Nothing goes to the internet.</p>
+<p><strong>Prerequisite:</strong> leave Ollama running in a terminal (<code>ollama serve</code> or just keep a chat open).</p>
+
+<div class="chat-card">
+<div id="chat-messages" class="chat-messages"></div>
+<form id="chat-form" class="chat-form">
+<input type="text" id="chat-input" autocomplete="off">
+<button type="submit">Send</button>
+</form>
+<p class="chat-hint">Model: <code>llama3.2:1b</code>. First reply may take 10–30 seconds on older hardware.</p>
+</div>
+
+<h2>Working offline</h2>
+<ol>
+<li>Download a model while online: <code>ollama run llama3.2:1b</code></li>
+<li>Disconnect from Wi-Fi.</li>
+<li>Run the model again. It works exactly the same.</li>
+</ol>
+
+<h2>Save important chats</h2>
+<p>Ollama does not save history to a cloud. Copy anything you want to keep into a text file, or print this guide and write notes by hand.</p>
+
+<h2>Healthcare workers: education only</h2>
+<p>Local AI can help draft patient education materials or study guides. Never use it to diagnose or make medical decisions. Always review AI output before sharing it.</p>
+
+<p><a href="models.html">&larr; Back: Choose Models</a> &nbsp;|&nbsp; <a href="checklist.html">Next: Setup Checklist &rarr;</a> &nbsp;|&nbsp; <a href="index.html">Home &rarr;</a></p>
+
+<footer class="site-footer">
+<p>&copy; 2026 <strong>Asdale Dynamics, LLC</strong>. Beginner-friendly AI education. Plain English, step by step, never condescending.</p>
+</footer>
+</main>
+
+<script>
+(function () {
+var form = document.getElementById('chat-form');
+var input = document.getElementById('chat-input');
+var messages = document.getElementById('chat-messages');
+
+function addMessage(text, who) {
+var div = document.createElement('div');
+div.className = 'chat-msg ' + who;
+div.textContent = text;
+messages.appendChild(div);
+messages.scrollTop = messages.scrollHeight;
+}
+
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+var text = input.value.trim();
+if (!text) return;
+addMessage(text, 'user');
+input.value = '';
+addMessage('Thinking...', 'ollama');
+var last = messages.lastElementChild;
+
+fetch('http://localhost:11434/api/generate', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({model: 'llama3.2:1b', prompt: text, stream: false})
+})
+.then(function (r) { return r.json(); })
+.then(function (data) {
+if (last && last.textContent === 'Thinking...') last.remove();
+addMessage(data.response || '(no response)', 'ollama');
+})
+.catch(function () {
+if (last && last.textContent === 'Thinking...') last.remove();
+addMessage('Could not reach Ollama. Make sure it is running (ollama serve).', 'error');
+});
+});
+})();
+</script>
+</body>
+</html>

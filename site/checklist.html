@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4. Setup Checklist — Running Local LLMs on Older Hardware</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrapper">
+<p class="site-title"><a href="index.html">Running Local LLMs on Older Hardware</a></p>
+<p class="site-credit">A beginner guide from <strong>Asdale Dynamics, LLC</strong></p>
+<nav>
+<a href="index.html">Home</a>
+<a href="install.html">1. Install Ollama</a>
+<a href="models.html">2. Choose Models</a>
+<a href="chat.html">3. Chat Privately</a>
+<a href="checklist.html">4. Setup Checklist</a>
+</nav>
+</div>
+</header>
+
+<main class="wrapper">
+<h1>Step 4: Setup Checklist</h1>
+<p>Print this page and check off each step as you go.</p>
+
+<h2>Before you start</h2>
+<ul class="checklist">
+<li><input type="checkbox"> I checked how much RAM my computer has</li>
+<li><input type="checkbox"> I have at least 8 GB of free disk space</li>
+<li><input type="checkbox"> I am connected to the internet</li>
+</ul>
+
+<h2>Part 1: Install Ollama</h2>
+<ul class="checklist">
+<li><input type="checkbox"> Go to ollama.com and download Ollama for your operating system</li>
+<li><input type="checkbox"> Windows: open OllamaSetup.exe and follow the prompts</li>
+<li><input type="checkbox"> macOS: drag Ollama into Applications</li>
+<li><input type="checkbox"> Linux: run <code>curl -fsSL https://ollama.com/install.sh | sh</code></li>
+<li><input type="checkbox"> Restart your computer</li>
+</ul>
+
+<h2>Part 2: Verify Ollama</h2>
+<ul class="checklist">
+<li><input type="checkbox"> Open a terminal or command prompt</li>
+<li><input type="checkbox"> Run <code>ollama --version</code> and see a version number</li>
+<li><input type="checkbox"> Run <code>ollama list</code> with no errors</li>
+</ul>
+
+<h2>Part 3: Download your first model</h2>
+<ul class="checklist">
+<li><input type="checkbox"> Run <code>ollama run llama3.2:1b</code> and wait for the download</li>
+<li><input type="checkbox"> Type a short message and get a reply</li>
+<li><input type="checkbox"> Type <code>/bye</code> to exit</li>
+</ul>
+
+<h2>Part 4: Try a second model (optional)</h2>
+<ul class="checklist">
+<li><input type="checkbox"> Run <code>ollama run llama3.2:3b</code> and compare speed</li>
+<li><input type="checkbox"> Remove unused models: <code>ollama rm llama3.2:3b</code></li>
+</ul>
+
+<h2>Part 5: Make it a habit</h2>
+<ul class="checklist">
+<li><input type="checkbox"> Close browser tabs and heavy apps before chatting</li>
+<li><input type="checkbox"> Save important chats into a text file</li>
+<li><input type="checkbox"> Disconnect from the internet and confirm Ollama still works</li>
+<li><input type="checkbox"> Keep this checklist printed near your computer</li>
+</ul>
+
+<h2>Quick commands</h2>
+<pre><code>ollama --version
+ollama list
+ollama run llama3.2:1b
+ollama run llama3.2:3b
+ollama rm llama3.2:3b
+/bye
+</code></pre>
+
+<p><a href="chat.html">&larr; Back: Chat Privately</a> &nbsp;|&nbsp; <a href="index.html">Home &rarr;</a></p>
+
+<footer class="site-footer">
+<p>&copy; 2026 <strong>Asdale Dynamics, LLC</strong>. Beginner-friendly AI education. Plain English, step by step, never condescending.</p>
+</footer>
+</main>
+</body>
+</html>

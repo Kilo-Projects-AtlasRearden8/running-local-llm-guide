@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>1. Install Ollama — Running Local LLMs on Older Hardware</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrapper">
+<p class="site-title"><a href="index.html">Running Local LLMs on Older Hardware</a></p>
+<p class="site-credit">A beginner guide from <strong>Asdale Dynamics, LLC</strong></p>
+<nav>
+<a href="index.html">Home</a>
+<a href="install.html">1. Install Ollama</a>
+<a href="models.html">2. Choose Models</a>
+<a href="chat.html">3. Chat Privately</a>
+<a href="checklist.html">4. Setup Checklist</a>
+</nav>
+</div>
+</header>
+
+<main class="wrapper">
+<h1>Step 1: Install Ollama</h1>
+<p>Ollama is free software that downloads and runs large language models on your own computer. Your chats stay private. No account, no credit card, no graphics card required.</p>
+
+<h2>Check your RAM first</h2>
+<p>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> on Windows (Task Manager → Performance → Memory), or choose About This Mac on macOS, or run <code>free -h</code> on Linux. Write down how much RAM you have. Eight gigabytes or more is the sweet spot for this guide.</p>
+
+<h2>Download Ollama</h2>
+<ol>
+<li>Go to <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a> and click Download Ollama.</li>
+<li>Choose Windows, macOS, or Linux.</li>
+<li>Windows: open <code>OllamaSetup.exe</code> and follow the prompts.</li>
+<li>macOS: drag Ollama into your Applications folder.</li>
+<li>Linux: run <code>curl -fsSL https://ollama.com/install.sh | sh</code> in a terminal.</li>
+<li>Restart your computer.</li>
+</ol>
+
+<h2>Verify it works</h2>
+<p>Open a terminal or command prompt and run:</p>
+<pre><code>ollama --version
+ollama list
+</code></pre>
+<p>You should see a version number and a list, with no errors.</p>
+
+<p><a href="models.html">Next: Choose Models &rarr;</a> &nbsp;|&nbsp; <a href="checklist.html">Printable Checklist &rarr;</a></p>
+
+<footer class="site-footer">
+<p>&copy; 2026 <strong>Asdale Dynamics, LLC</strong>. Beginner-friendly AI education. Plain English, step by step, never condescending.</p>
+</footer>
+</main>
+</body>
+</html>

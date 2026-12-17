@@ -1,0 +1,10 @@
+{
+  "name": "running-local-llm-guide",
+  "version": "1.0.0",
+  "description": "Beginner manual for running local LLMs (Ollama) on older hardware",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

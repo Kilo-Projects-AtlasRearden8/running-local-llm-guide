@@ -1,0 +1,6 @@
+Problem: Beginners with older hardware (8–16 GB RAM, no dedicated GPU) cannot find a plain-English guide to run a local LLM privately; existing Ollama guides assume NVIDIA GPUs/CUDA or cloud subscriptions, so a nurse in Indiana with a 2018 laptop (8 GB RAM, integrated graphics) either pays $20/month for a chatbot or skips AI entirely.
+Who: Non-technical beginners running older laptops and desktops (Windows, macOS, Linux), especially healthcare workers, authors, and small-business owners who want private, offline AI without subscriptions.
+Today: They pay monthly LLM subscription fees or do without AI; the few local-LLM guides available assume dedicated GPUs, Docker, or command-line fluency, leaving CPU-only users stranded.
+Alternatives: 1) Ollama's official docs (ollama.com) — reference material that assumes modern hardware and gives no older-hardware tuning; 2) YouTube/blog "run LLMs locally" tutorials — assume NVIDIA GPUs and are video-only, not a printable step-by-step checklist.
+Why this wins: Hardware-specific tuning for CPU-only older machines (small quantized models, reduced context size, RAM-safe defaults), a printable setup checklist, plain-English beginner tone written by an AI author for Asdale Dynamics, LLC, fully offline with no subscriptions or API keys.
+VERDICT: BUILD
